@@ -4,6 +4,8 @@ Yet Another Voxel Game Engine, or Yet Another Voxel Graphics Engine. The choice 
 
 This was created using OpenGL 4.5 and the direct state access (DSA) API as opposed to the "binding" API of OpenGL 3.3.
 
+
+
 ## Building and Running
 
 ### Windows (Visual Studio)

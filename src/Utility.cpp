@@ -5,6 +5,8 @@
 #include <fstream>
 #include <iostream>
 
+#include <SFML/Window/VideoMode.hpp>
+
 #include <glad/glad.h>
 
 namespace {
@@ -118,14 +120,14 @@ void setBackgroundColour(const glm::vec4& colour)
 
 bool initWindow(sf::Window* window)
 {
-    sf::ContextSettings contextSettings;
-    contextSettings.depthBits = 24;
-    contextSettings.stencilBits = 8;
-    contextSettings.antialiasingLevel = 4;
-    contextSettings.majorVersion = 4;
-    contextSettings.minorVersion = 5;
-    contextSettings.attributeFlags = sf::ContextSettings::Core;
-    window->create({1600, 900}, "Y A V G E", sf::Style::Default, contextSettings);
+    sf::ContextSettings context_settings;
+    context_settings.depthBits = 24;
+    context_settings.stencilBits = 8;
+    context_settings.antiAliasingLevel = 4;
+    context_settings.majorVersion = 4;
+    context_settings.minorVersion = 6;
+    context_settings.attributeFlags = sf::ContextSettings::Debug;
+    window->create(sf::VideoMode::getDesktopMode(), "YARE", sf::Style::None, sf::State::Fullscreen, context_settings);
     window->setMouseCursorVisible(false);
     if (!gladLoadGL()) {
         printf("Error: Could not load OpenGL.");

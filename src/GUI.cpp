@@ -6,9 +6,10 @@
 #include "GraphicsOptions.h"
 #include "Maths.h"
 #include "Utility.h"
+/*
 #include <nuklear/nuklear_def.h>
 #include <nuklear/nuklear_sfml_gl3.h>
-
+*/
 #include <iomanip>
 #include <locale>
 #include <sstream>
@@ -21,7 +22,7 @@ std::string formatNumber(T value)
     ss << std::fixed << value;
     return ss.str();
 }
-
+/*
 #define MAX_VERTEX_MEMORY 0x80000
 #define MAX_ELEMENT_MEMORY 0x80000
 
@@ -34,6 +35,7 @@ float frameTime = 0;
 const sf::Window* p_window = nullptr;
 
 int window_flags = 0;
+
 
 void guiInit(sf::Window& window)
 {
@@ -49,8 +51,8 @@ void guiInit(sf::Window& window)
     {
         struct nk_font_atlas* atlas;
         nk_sfml_font_stash_begin(&atlas);
-        /*struct nk_font *droid = nk_font_atlas_add_from_file(atlas,
-         * "../../../extra_font/DroidSans.ttf", 14, 0);*/
+        ///*struct nk_font *droid = nk_font_atlas_add_from_file(atlas,
+        /// * "../../../extra_font/DroidSans.ttf", 14, 0)
         nk_sfml_font_stash_end();
     }
     // nk_set_style(ctx, THEME_DARK);
@@ -218,11 +220,11 @@ void guiResetWorld(Game* game, void (Game::*resetWorldFunc)(int), TerrainGenOpti
     }
     nk_end(ctx);
 }
-
-SpriteRenderer::SpriteRenderer()
+*/
+SpriteRenderer::SpriteRenderer(const sf::Window& window)
 {
     glm::mat4 orthoMatrix{1.0f};
-    orthoMatrix = glm::ortho(0.0f, (float)WIDTH, 0.0f, (float)HEIGHT, -1.0f, 1.0f);
+    orthoMatrix = glm::ortho(0.0f, (float)window.getSize().x, 0.0f, (float)window.getSize().y, -1.0f, 1.0f);
     m_guiShader.loadFromFile("GUIVertex.glsl", "GUIFragment.glsl");
     m_guiBorder.loadFromFile("GUIBorder.png", 1);
 

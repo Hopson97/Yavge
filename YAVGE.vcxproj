@@ -154,9 +154,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="deps\glad\glad.c" />
-    <ClCompile Include="deps\nuklear\demos.cpp" />
-    <ClCompile Include="deps\nuklear\nuklear_impl.c" />
-    <ClCompile Include="deps\nuklear\nuklear_sfml_gl3.cpp" />
     <ClCompile Include="src\Chunks\Chunk.cpp" />
     <ClCompile Include="src\Chunks\ChunkMesh.cpp" />
     <ClCompile Include="src\Chunks\ChunkTerrainGen.cpp" />
@@ -176,9 +173,6 @@
     <ClInclude Include="deps\FastNoiseLite\FastNoiseLite.h" />
     <ClInclude Include="deps\glad\glad.h" />
     <ClInclude Include="deps\glad\khrplatform.h" />
-    <ClInclude Include="deps\nuklear\nuklear.h" />
-    <ClInclude Include="deps\nuklear\nuklear_def.h" />
-    <ClInclude Include="deps\nuklear\nuklear_sfml_gl3.h" />
     <ClInclude Include="src\Chunks\Chunk.h" />
     <ClInclude Include="src\Chunks\ChunkMesh.h" />
     <ClInclude Include="src\Chunks\ChunkTerrainGen.h" />

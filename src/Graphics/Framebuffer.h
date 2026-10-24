@@ -1,8 +1,12 @@
 #pragma once
 
-#include "Texture.h"
-#include <glad/glad.h>
 #include <vector>
+
+#include <glad/glad.h>
+#include <SFML/Window/Window.hpp>
+
+#include "Texture.h"
+
 
 class Framebuffer final {
   public:
@@ -11,13 +15,13 @@ class Framebuffer final {
     void create(GLuint width, GLuint height);
 
     const Texture2D* addTexture();
-    const Texture2D* addDepthTexture();
+    const Texture2D* addDepthTexture(const sf::Window& window);
     void addRenderBuffer();
     void finish();
 
     void bind() const;
 
-    static void unbind();
+    static void unbind(const sf::Window& window);
 
   private:
     std::vector<Texture2D> m_attachments;

@@ -38,7 +38,7 @@ void guiGraphicsOptions(GraphicsOptions* options);
 
 struct SpriteRenderer {
   public:
-    SpriteRenderer();
+    SpriteRenderer(const sf::Window& window);
     void render(const Texture2D& texture, float x, float y, float width, float height);
 
   private:

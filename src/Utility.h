@@ -8,10 +8,6 @@
 #include <array>
 #include <filesystem>
 
-// Default window height and width
-constexpr unsigned WIDTH = 1600;
-constexpr unsigned HEIGHT = 900;
-
 std::string getFileContent(const std::filesystem::path& filePath);
 
 enum ColourSetMode {
@@ -28,16 +24,20 @@ class Keyboard {
 
     bool isKeyDown(sf::Keyboard::Key key) const
     {
-        return m_keys[key];
+        return m_keys[(size_t)key];
     }
 
-    void update(sf::Event e)
+    void update(sf::Event event)
     {
-        if (e.type == sf::Event::KeyPressed) {
-            m_keys[e.key.code] = true;
+        if (auto* key = event.getIf<sf::Event::KeyPressed>()) {
+            if ((size_t)key->code < m_keys.size()) {
+                m_keys[(size_t)key->code] = true;
+            }
         }
-        else if (e.type == sf::Event::KeyReleased) {
-            m_keys[e.key.code] = false;
+        else if (auto* key = event.getIf<sf::Event::KeyReleased>()) {
+            if ((size_t)key->code < m_keys.size()) {
+                m_keys[(size_t)key->code] = false;
+            }
         }
     }
 

@@ -13,28 +13,33 @@ int main()
         return 1;
     }
     window.setFramerateLimit(60);
-    guiInit(window);
+    // guiInit(window);
 
-    Game game;
+    Game game{window};
 
     Keyboard keyboard;
     while (window.isOpen()) {
-        guiBeginFrame();
-        sf::Event e;
-        while (window.pollEvent(e)) {
-            keyboard.update(e);
-            guiProcessEvent(e);
-            if (e.type == sf::Event::KeyReleased) {
-                if (e.key.code == sf::Keyboard::Escape) {
-                    window.close();
-                }
-                else if (e.key.code == sf::Keyboard::L) {
-                    isMouseActive = !isMouseActive;
-                    window.setMouseCursorVisible(!isMouseActive);
-                }
-            }
-            else if (e.type == sf::Event::Closed) {
+        // guiBeginFrame();
+
+        while (auto event = window.pollEvent()) {
+            // ImGui::SFML::ProcessEvent(window, *event);
+            keyboard.update(*event);
+            if (event->is<sf::Event::Closed>()) {
                 window.close();
+            }
+            else if (auto* key = event->getIf<sf::Event::KeyPressed>()) {
+                switch (key->code) {
+                    case sf::Keyboard::Key::Escape:
+                        window.close();
+                        break;
+                    case sf::Keyboard::Key::L:
+                        isMouseActive = !isMouseActive;
+                        window.setMouseCursorVisible(!isMouseActive);
+                        break;
+
+                    default:
+                        break;
+                }
             }
         }
 
@@ -42,11 +47,11 @@ int main()
         game.onUpdate();
 
         glEnable(GL_DEPTH_TEST);
-        game.onRender();
+        game.onRender(window);
         game.onGUI();
-        guiEndFrame();
+        // guiEndFrame();
 
         window.display();
     }
-    guiShutdown();
+    // guiShutdown();
 }

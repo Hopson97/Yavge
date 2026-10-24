@@ -59,10 +59,10 @@ const Texture2D* Framebuffer::addTexture()
     return &t;
 }
 
-const Texture2D* Framebuffer::addDepthTexture()
+const Texture2D* Framebuffer::addDepthTexture(const sf::Window& window)
 {
     Texture2D& t = m_attachments.emplace_back();
-    t.createFramebufferDepth(WIDTH, HEIGHT);
+    t.createFramebufferDepth(window.getSize().x, window.getSize().y);
 
     glNamedFramebufferTexture(m_fbo, GL_DEPTH_ATTACHMENT, t.m_handle, 0);
 
@@ -96,8 +96,8 @@ void Framebuffer::bind() const
     glViewport(0, 0, m_width, m_height);
 }
 
-void Framebuffer::unbind()
+void Framebuffer::unbind(const sf::Window& window)
 {
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glViewport(0, 0, WIDTH, HEIGHT);
+    glViewport(0, 0, window.getSize().x, window.getSize().y);
 }

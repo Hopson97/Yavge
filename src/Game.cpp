@@ -6,7 +6,8 @@
 
 #include <glad/glad.h>
 
-Game::Game()
+Game::Game(const sf::Window& window)
+    : m_guiTexture{window}
 {
     // clang-format off
     m_sceneShader   .loadFromFile("SceneVertex.glsl",   "SceneFragment.glsl");
@@ -20,11 +21,11 @@ Game::Game()
 
     std::cout << "SEED: " << m_terrainGenOptions.seed << "\n";
     
-    m_refractFramebuffer.create(WIDTH , HEIGHT);
+    m_refractFramebuffer.create(window.getSize().x , window.getSize().y);
     m_refractFramebuffer.addRenderBuffer();
     m_refractFramebuffer.finish();
 
-    m_reflectFramebuffer.create(WIDTH , HEIGHT);
+    m_reflectFramebuffer.create(window.getSize().x , window.getSize().y);
     m_reflectFramebuffer.addRenderBuffer();
     m_reflectFramebuffer.finish();
 
@@ -44,7 +45,7 @@ Game::Game()
 
     m_voxelShader = initVoxelSystem();
 
-    float aspect = (float)WIDTH / (float)HEIGHT;
+    float aspect = (float)window.getSize().x / (float)window.getSize().y;
     m_projectionMatrix = createProjectionMatrix(aspect, 90.0f);
 
     resetWorld(16);
@@ -100,19 +101,19 @@ void Game::onInput(const Keyboard& keyboard, const sf::Window& window, bool isMo
     Transform& camera = m_cameraTransform;
 
     float PLAYER_SPEED = 0.5f;
-    if (keyboard.isKeyDown(sf::Keyboard::LControl) || keyboard.isKeyDown(sf::Keyboard::LShift)) {
+    if (keyboard.isKeyDown(sf::Keyboard::Key::LControl) || keyboard.isKeyDown(sf::Keyboard::Key::LShift)) {
         PLAYER_SPEED = 5.0f;
     }
-    if (keyboard.isKeyDown(sf::Keyboard::W)) {
+    if (keyboard.isKeyDown(sf::Keyboard::Key::W)) {
         camera.position += forwardsVector(camera.rotation) * PLAYER_SPEED;
     }
-    else if (keyboard.isKeyDown(sf::Keyboard::S)) {
+    else if (keyboard.isKeyDown(sf::Keyboard::Key::S)) {
         camera.position += backwardsVector(camera.rotation) * PLAYER_SPEED;
     }
-    if (keyboard.isKeyDown(sf::Keyboard::A)) {
+    if (keyboard.isKeyDown(sf::Keyboard::Key::A)) {
         camera.position += leftVector(camera.rotation) * PLAYER_SPEED;
     }
-    else if (keyboard.isKeyDown(sf::Keyboard::D)) {
+    else if (keyboard.isKeyDown(sf::Keyboard::Key::D)) {
         camera.position += rightVector(camera.rotation) * PLAYER_SPEED;
     }
 
@@ -172,7 +173,7 @@ void Game::onUpdate()
     }
 }
 
-void Game::onRender()
+void Game::onRender(const sf::Window& window)
 {
     auto& underwater = m_chunkUnderWaterRenderList;
     auto& aboveWater = m_chunkAboveWaterRenderList;
@@ -211,7 +212,7 @@ void Game::onRender()
     }
 
     setClearColour(m_options.clearColour);
-    Framebuffer::unbind();
+    Framebuffer::unbind(window);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     renderWater(projectionViewMatrix);
@@ -223,19 +224,19 @@ void Game::onRender()
 
 void Game::onGUI()
 {
-    guiDebugScreen(m_cameraTransform, m_stats);
-    guiGraphicsOptions(&m_options);
-    guiResetWorld(this, &Game::resetWorld, &m_terrainGenOptions);
-    if (m_options.showPreviews) {
-        constexpr int SIZE = 400;
-        if (m_options.doWaterRefraction) {
-            m_guiTexture.render(*m_refractTexture, WIDTH - SIZE, HEIGHT - SIZE, SIZE, SIZE);
-        }
+    //guiDebugScreen(m_cameraTransform, m_stats);
+    //guiGraphicsOptions(&m_options);
+    //guiResetWorld(this, &Game::resetWorld, &m_terrainGenOptions);
+    //if (m_options.showPreviews) {
+    //    constexpr int SIZE = 400;
+    //    if (m_options.doWaterRefraction) {
+    //        m_guiTexture.render(*m_refractTexture, WIDTH - SIZE, HEIGHT - SIZE, SIZE, SIZE);
+    //    }
 
-        if (m_options.doWaterReflection) {
-            m_guiTexture.render(*m_reflectTexture, WIDTH - SIZE, (HEIGHT - SIZE * 2), SIZE, SIZE);
-        }
-    }
+    //    if (m_options.doWaterReflection) {
+           //m_guiTexture.render(*m_reflectTexture, WIDTH - SIZE, (HEIGHT - SIZE * 2), SIZE, SIZE);
+    //    }
+    //}
 }
 
 void Game::renderScene(const glm::mat4& projectionViewMatrix)

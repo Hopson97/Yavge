@@ -4,7 +4,7 @@
 
 struct TerrainGenOptions {
     int octaves = 8;
-    float amplitude = 337.0f;
+    float amplitude = 397.0f;
     float smoothness = 500.0f;
     float roughness = 0.58f;
     float offset = -30.0f;

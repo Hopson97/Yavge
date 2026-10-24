@@ -58,14 +58,14 @@ struct Sun {
 class Game {
 
   public:
-    Game();
+    Game(const sf::Window& window);
     ~Game();
 
     void onInput(const Keyboard& keyboard, const sf::Window& window, bool isMouseActive);
 
     void onUpdate();
 
-    void onRender();
+    void onRender(const sf::Window& window);
 
     void onGUI();
 
